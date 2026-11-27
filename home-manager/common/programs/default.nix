@@ -29,6 +29,7 @@
     ffmpeg
     p7zip
     fzf
+    grpcurl
     clipse
     claude-code
     tree-sitter
