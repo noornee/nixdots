@@ -76,7 +76,7 @@
     typescript
 
     #other
-    # bruno
+    bruno
     # postman
     slack
     gnumake
@@ -85,7 +85,6 @@
     # terraform
     witr
     aria2
-    tailscale
 
     #ollama
     k6
@@ -93,5 +92,7 @@
     # unfree
     mongodb-compass
     ngrok
-  ];
+  ]
+  # on macOS the CLI comes from the Tailscale app (see hosts/macbook/configuration.nix)
+  ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ tailscale ];
 }

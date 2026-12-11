@@ -13,7 +13,16 @@
   programs.zsh.enable = true;
   services.openssh.enable = true;
 
-  services.tailscale.enable = true;
+  # Tailscale: use the official app (menu bar icon) instead of the nixpkgs daemon.
+  # The app bundles its own CLI; the alias below keeps `tailscale status` etc. working.
+  services.tailscale.enable = false;
+
+  homebrew = {
+    enable = true;
+    casks = [ "tailscale-app" ];
+  };
+
+  environment.shellAliases.tailscale = "/Applications/Tailscale.app/Contents/MacOS/Tailscale";
 
   # https://mynixos.com/nix-darwin/options/system
   system.defaults = {
