@@ -152,6 +152,7 @@ in
 
     keybindings = {
       D = "delete";
+      i = "$bat --paging=always --style=full \"$f\""; # scrollable full view of the current file (q to quit)
       "<c-n>" = "push :mk<space>";
       "<f-2>" = "spawn_terminal";
       "<a-x>" = "add_exec";
@@ -205,7 +206,7 @@ in
           }
 
           get_cache_path() {
-          	echo "''${XDG_CACHE_HOME:-$HOME/.cache}/lf/thumb.$(stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(readlink -f "$1")" | sha256sum | cut -d' ' -f1)"
+          	echo "''${XDG_CACHE_HOME:-$HOME/.cache}/lf/thumb.$(${pkgs.coreutils}/bin/stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(${pkgs.coreutils}/bin/readlink -f "$1")" | ${pkgs.coreutils}/bin/sha256sum | cut -d' ' -f1)"
           }
 
           CACHE=$(get_cache_path "$1")
@@ -236,10 +237,10 @@ in
               }
               ;;
           application/javascript|application/json)
-          	bat --color=always "$1"
+          	bat --color=always --decorations=always --style=numbers --paging=never --terminal-width="$w" "$1"
           	;;
           text/*)
-          	bat --color=always "$1"
+          	bat --color=always --decorations=always --style=numbers --paging=never --terminal-width="$w" "$1"
           	;;
           *)
           	pistol "$1"
