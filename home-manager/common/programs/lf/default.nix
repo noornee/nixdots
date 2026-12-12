@@ -236,11 +236,14 @@ in
                   ''
               }
               ;;
-          application/javascript|application/json)
-          	bat --color=always --decorations=always --style=numbers --paging=never --terminal-width="$w" "$1"
-          	;;
-          text/*)
-          	bat --color=always --decorations=always --style=numbers --paging=never --terminal-width="$w" "$1"
+          application/javascript|application/json|text/*)
+          	# "File: ~/full/path" header + grid borders; $HOME shown as ~
+          	case "$1" in
+          	  "$HOME"/*) name="~''${1#"$HOME"}" ;;
+          	  *) name="$1" ;;
+          	esac
+          	bat --color=always --decorations=always --style=header-filename,grid,numbers --paging=never \
+          	  --terminal-width="$w" --file-name "$name" "$1"
           	;;
           *)
           	pistol "$1"
