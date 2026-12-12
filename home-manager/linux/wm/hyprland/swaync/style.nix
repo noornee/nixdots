@@ -34,7 +34,7 @@ in
 
     .notification-content {
     	background: #${palette.base00};
-    	padding: 5px;
+    	padding: 8px;
     	border-radius: 0px;
     	border: 2px solid #${palette.base03};
     	margin: 0;

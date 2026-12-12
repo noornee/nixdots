@@ -18,7 +18,7 @@ in
   programs.kitty = {
     enable = true;
     font.name = if isDarwin then "Iosevka Nerd Font Mono" else "Iosevka Nerd Font";
-    font.size = if isDarwin then 16 else 13.5;
+    font.size = if isDarwin then 16 else 14.5;
 
     settings = {
       confirm_os_window_close = 0;
