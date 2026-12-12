@@ -13,9 +13,9 @@
 
     -- opacity rules
     hl.window_rule({ match = { class = "^(mpv)$" },             opacity = "1.0 override 1.0 override" })
-    hl.window_rule({ match = { class = "^(org.pwmt.zathura)$" }, opacity = "0.95 override 0.9 override" })
-    hl.window_rule({ match = { class = "^(brave-browser)$" },   opacity = "0.95 override 0.9 override", workspace = 3 })
-    hl.window_rule({ match = { class = "^(Slack)$" },           opacity = "0.95 override 0.9 override", workspace = 4 })
+    hl.window_rule({ match = { class = "^(brave-browser)$" },   opacity = "1.0 override 0.95 override", workspace = 3 }) -- solid when focused: crisper text
+    hl.window_rule({ match = { class = "^(kitty)$" },           opacity = "0.9 override 0.8 override" })
+    hl.window_rule({ match = { class = "^(Slack)$" },           workspace = 4 })
 
     -- float rules
     hl.window_rule({

@@ -5,6 +5,10 @@
       name = "Adwaita";
       package = pkgs.adwaita-icon-theme;
     };
+    font = {
+      name = "Inter";
+      size = 11;
+    };
     cursorTheme = {
       name = "rose-pine-hyprcursor";
     };

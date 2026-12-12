@@ -1,4 +1,5 @@
 {
+  config,
   userSettings,
   inputs,
   pkgs,
@@ -52,6 +53,22 @@
   # check ./options.nix for details on this
   custom.wallpaper.swaybg.enable = true;
 
+  # standard folders
+  xdg.userDirs = {
+    enable = true;
+    createDirectories = true;
+    download = "${config.home.homeDirectory}/media/downloads";
+    pictures = "${config.home.homeDirectory}/media/pictures";
+    videos = "${config.home.homeDirectory}/media/video";
+    music = "${config.home.homeDirectory}/media/music";
+    documents = "${config.home.homeDirectory}/media/documents";
+    # not used: don't create them
+    desktop = null;
+    templates = null;
+    publicShare = null;
+    projects = null;
+  };
+
   dconf.settings = {
     "org/virt-manager/virt-manager/connections" = {
       autoconnect = [ "qemu:///system" ];
@@ -59,6 +76,8 @@
     };
     # blueman would power the adapter on when the applet starts; keep it off at boot
     "org/blueman/general".plugin-list = [ "!AutoPowerOn" ];
+    # tells brave (and so websites) and gtk4 apps we want dark mode
+    "org/gnome/desktop/interface".color-scheme = "prefer-dark";
   };
 
   home.username = userSettings.username;

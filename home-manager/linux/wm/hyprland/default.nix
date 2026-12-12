@@ -64,6 +64,14 @@ in
       ------------------
       hl.monitor({ output = "eDP-1", mode = "1920x1200@60", position = "0x0", scale = 1 })
 
+      -- touchpad: two-finger right click, slower scroll, custom accel (raise numbers = faster)
+      hl.device({
+        name                 = "elan0676:00-04f3:3195-touchpad",
+        clickfinger_behavior = true,
+        scroll_factor        = 0.5,
+        accel_profile        = "custom 0.2 0.0 0.07 0.16 0.25 0.37 0.52 0.68 0.88 1.09 1.33 1.6 1.88",
+      })
+
       -------------------
       ---- AUTOSTART ----
       -------------------
@@ -101,8 +109,8 @@ in
 
         decoration = {
           rounding         = 0,
-          active_opacity   = 0.9,
-          inactive_opacity = 0.8,
+          active_opacity   = 0.95,
+          inactive_opacity = 0.9,
           shadow = {
             enabled      = true,
             range        = 4,
@@ -142,7 +150,7 @@ in
           kb_options   = "caps:swapescape", -- remaps capslock to esc
           follow_mouse = 1,
           sensitivity  = 0,
-          touchpad     = { natural_scroll = false },
+          touchpad     = { natural_scroll = true }, -- content follows fingers
         },
 
         misc = {
