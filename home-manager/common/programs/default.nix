@@ -35,6 +35,7 @@
     lsof
     gnupg
     apacheHttpd
+    android-tools
 
     # lua
     lua5_1
