@@ -70,6 +70,7 @@ in
       hl.on("hyprland.start", function()
         ${lib.optionalString cfg.wallpaper.swaybg.enable "hl.exec_cmd(\"${config.xdg.configHome}/swaybg/swaybg\")"}
         hl.exec_cmd("uwsm app -- nm-applet --indicator")
+        hl.exec_cmd("uwsm app -- blueman-applet")
         hl.exec_cmd("uwsm app -- clipse -listen")
       end)
 

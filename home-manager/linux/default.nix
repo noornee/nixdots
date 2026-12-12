@@ -57,6 +57,8 @@
       autoconnect = [ "qemu:///system" ];
       uris = [ "qemu:///system" ];
     };
+    # blueman would power the adapter on when the applet starts; keep it off at boot
+    "org/blueman/general".plugin-list = [ "!AutoPowerOn" ];
   };
 
   home.username = userSettings.username;

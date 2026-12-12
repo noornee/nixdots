@@ -95,6 +95,13 @@
   services.gnome.gnome-keyring.enable = true;
   services.gnome.gcr-ssh-agent.enable = true;
 
+  # off at boot (tlp also blocks it at startup); switch it on from the blueman tray icon
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = false;
+  };
+  services.blueman.enable = true;
+
   services.tumbler.enable = true; # Thumbnail support for images
   services.gvfs.enable = true;
   services.openssh.enable = true;
