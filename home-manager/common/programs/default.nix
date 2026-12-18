@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 {
   imports = [
     ./lf
@@ -8,6 +13,8 @@
     ./fastfetch.nix
     ./tmux.nix
   ];
+
+  home.sessionVariables.SOPS_AGE_KEY_FILE = "${config.xdg.configHome}/sops/age/keys.txt";
 
   home.packages =
     with pkgs;
@@ -38,6 +45,8 @@
       tree-sitter
       lsof
       gnupg
+      sops
+      age # gives age-keygen
       apacheHttpd
       android-tools
 
