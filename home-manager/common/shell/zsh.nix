@@ -158,6 +158,10 @@ in
         elif [ -x /usr/local/bin/brew ]; then
           eval "$(/usr/local/bin/brew shellenv)"
         fi
+
+        # brew shellenv puts homebrew first; put nix programs back in front of it
+        typeset -U path # no duplicate entries
+        path=(~/.nix-profile/bin $path)
       ''}
     '';
   };
