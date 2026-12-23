@@ -10,6 +10,7 @@ in
   home.packages = with pkgs; [
     poppler-utils # for pdftoppm
     ghostscript
+    file
     pistol
     bat
     ffmpegthumbnailer
