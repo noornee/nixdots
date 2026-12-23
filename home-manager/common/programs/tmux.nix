@@ -8,7 +8,7 @@
   programs.tmux = {
     enable = true;
     mouse = true;
-    terminal = lib.mkIf (config.programs.kitty.enable) "xterm-kitty";
+    terminal = if config.programs.kitty.enable then "xterm-kitty" else "tmux-256color";
     keyMode = "vi";
     historyLimit = 100000;
     escapeTime = 0;
